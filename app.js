@@ -7,12 +7,13 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Validación en el servidor
+// Validación en el servidor para reservaciones
 function validarReservacion(datos) {
     const { cliente, area, paquete, personas, fecha } = datos;
-   const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
+    const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
 
     if (
         cliente === undefined || area === undefined || paquete === undefined ||
@@ -144,6 +145,38 @@ app.delete('/reservaciones/:id', async (req, res) => {
     } catch (error) {
         console.error(error);
         res.status(500).json({ mensaje: 'Error al eliminar la reservación.' });
+    }
+});
+
+// 6. POST /contacto - Guardar mensaje del formulario de contacto
+app.post('/contacto', async (req, res) => {
+    try {
+        const { nombre, correo, telefono, motivo, personas, fecha, mensaje } = req.body;
+
+        if (!nombre || !correo || !mensaje || String(nombre).trim() === '' || String(correo).trim() === '' || String(mensaje).trim() === '') {
+            return res.status(400).json({ mensaje: 'Nombre, correo y mensaje son obligatorios.' });
+        }
+
+        const [result] = await pool.query(
+            'INSERT INTO contactos (nombre, correo, telefono, motivo, personas, fecha, mensaje) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [
+                String(nombre).trim(),
+                String(correo).trim(),
+                telefono ? String(telefono).trim() : null,
+                motivo ? String(motivo).trim() : null,
+                personas ? Number(personas) : null,
+                fecha && String(fecha).trim() !== '' ? fecha : null,
+                String(mensaje).trim()
+            ]
+        );
+
+        res.status(201).json({
+            mensaje: '¡Gracias! Tu mensaje fue enviado correctamente.',
+            id: result.insertId
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ mensaje: 'Error al enviar el mensaje de contacto.' });
     }
 });
 
