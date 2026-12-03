@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Centro recreativo familiar con juegos, trampolines, mini golf y salón de fiestas.">
+  <title>Inicio | Centro Recreativo Familiar </title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <input type="checkbox" id="chk-tema" class="chk" aria-label="Activar modo oscuro">
+
+  <header class="cabecera">
+    <a class="logo" href="index.html">Centro Recreativo Familiar (Sol y Juego)</a>
+    <input type="checkbox" id="chk-menu" class="chk" aria-label="Abrir menú">
+    <label for="chk-menu" class="hamburguesa" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav aria-label="Principal">
+      <ul class="menu">
+         <li><a href="reservaciones.html">Reservaciones</a></li>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="menu.html">Actividades</a></li>
+        <li><a href="promociones.html">Promociones</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+    <label for="chk-tema" class="tema" title="Modo claro / oscuro">◐</label>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div>
+        <h1>Un día de diversión para toda la familia</h1>
+        <p>Juegos para niños, trampolines, mini golf y cafetería. Abierto todos los días, con espacios seguros para peques y adultos.</p>
+        <p class="acciones">
+          <a class="btn" href="menu.html">Ver actividades</a>
+          <a class="btn sec" href="contacto.html">Reservar visita</a>
+        </p>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Globos y juegos del centro recreativo"><span>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlPjgCfbRabVIGuvN48azgp2D1i1xSlLzHlKLrsoZTtI1BXmHUdaStR50&s=1024" alt="Niños jugando en el centro recreativo" loading="lazy">
+      </span></div>
+    </section>
+
+    <section class="bloque">
+      <h2>Lo más divertido</h2>
+      <div class="rejilla">
+        <article class="tarjeta"><p class="icono" aria-hidden="true"><img src="https://contents.mediadecathlon.com/p2781887/k$efeb0acc130442305e772675418ace3e/picture.jpg?format=auto&f=3000x0" alt="Trampolines" loading="lazy"></p><h3>Trampolines</h3><p>Para niños desde 5 años y adultos.</p></article>
+        <article class="tarjeta"><p class="icono" aria-hidden="true"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy0RuUtZlGZvMMq9onbDA4IqHkmxwSwCNMwUdzIM0t1WSKWDk-nKCz99UK&s=1024" alt="Mini golf" loading="lazy"></p><h3>Mini golf</h3><p>18 hoyos para jugar en familia.</p></article>
+        <article class="tarjeta"><p class="icono" aria-hidden="true"><img src="https://salonesyfiestas.com.mx/wp-content/uploads/2025/02/salones-de-fiestas_banquetes-cerutti-mobile.webp" alt="Salón de fiestas" loading="lazy"></p><h3>Salón de fiestas</h3><p>Cumpleaños con todo incluido.</p></article>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Galería</h2>
+      <!-- Para usar fotos reales cambia cada <div class="foto">…</div> por:
+           <img src="img/foto1.jpg" alt="Descripción" loading="lazy"> -->
+      <div class="galeria">
+        <figure><div class="foto" role="img" aria-label="Zona de trampolines"><img src="https://inflablesbrincobebetos.com.mx/wp-content/uploads/2024/02/IMG_1681-scaled.jpeg" alt="Zona de trampolines" loading="lazy"></div><figcaption>Trampolines</figcaption></figure>
+        <figure><div class="foto" role="img" aria-label="Alberca de pelotas"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRe4vmZFyZ7_BeMpoS5JQFCdrSbDmNyMkcLH0zdmJqDWl49F7qLNqFIquw&s=1024" alt="Alberca de pelotas" loading="lazy"></div><figcaption>Alberca de pelotas</figcaption></figure>
+        <figure><div class="foto" role="img" aria-label="Mini golf"><img src="https://www.thelostisland.com/webres/Image/LostIslandPhotos_14.jpg" alt="Mini golf" loading="lazy"></div><figcaption>Mini golf</figcaption></figure>
+        <figure><div class="foto" role="img" aria-label="Salón de fiestas"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeHZjYH6cITtifIZFVk7AbOfTzGtca-knjHno5q1ji-9WGxbphMjcVy2o&s=1024" alt="Salón de fiestas" loading="lazy"></div><figcaption>Fiestas</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Sol y Juego</strong> · Blvd. de los Niños 120 · Todos los días 10:00–20:00</p>
+    <p><a href="contacto.html">Contacto</a> · <a href="tel:+525512345678">55 1234 5678</a></p>
+    <p>© 2026 Sol y Juego. Proyecto académico.</p>
+  </footer>
+</body>
+</html>

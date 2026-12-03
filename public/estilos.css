@@ -1,0 +1,135 @@
+/* ===== Colores corporativos ===== */
+:root{
+  --bg:#a4afc9; --sup:#ffffff; --tx:#1b2a3a; --tx2:#46586b;
+  --pri:#0b5cad; --pri-tx:#ffffff; --acc:#ffb703; --bor:#cfe0f1; --r:16px;
+}
+
+/* ===== Modo oscuro (sin JavaScript): se activa con la casilla #chk-tema ===== */
+:root:has(#chk-tema:checked){
+  --bg:#0f1b2a; --sup:#17283b; --tx:#eef5fc; --tx2:#b6c8da;
+  --pri:#ffb703; --pri-tx:#1b2a3a; --bor:#28405a;
+}
+
+/* ===== Base y tipografía ===== */
+*{box-sizing:border-box}
+body{margin:0;font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+h1,h2,h3{line-height:1.2;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 1rem}
+h2{font-size:1.7rem;margin:2rem 0 1rem}
+h3{font-size:1.25rem;margin:0 0 .3rem}
+a{color:var(--pri);text-underline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.saltar{position:absolute;left:-999px;background:var(--acc);color:#000;padding:.5rem 1rem}
+.saltar:focus{left:0;top:0;z-index:20}
+
+/* Casillas invisibles pero accesibles con teclado */
+.chk{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+#chk-tema:focus-visible ~ .cabecera .tema,
+#chk-menu:focus-visible + .hamburguesa{outline:3px solid var(--acc);outline-offset:2px}
+
+/* ===== Encabezado y navegación ===== */
+.cabecera{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1rem;padding:.75rem 5%;background:var(--sup);border-bottom:1px solid var(--bor)}
+.logo{margin-right:auto;font-size:1.4rem;font-weight:800;text-decoration:none;color:var(--tx)}
+.menu{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:.5rem .9rem;border-radius:8px;color:var(--tx);text-decoration:none;font-weight:700}
+.menu a:hover{background:var(--bor)}
+.menu a[aria-current="page"]{background:var(--pri);color:var(--pri-tx)}
+.hamburguesa{display:none;border:1px solid var(--bor);border-radius:8px;padding:.6rem;cursor:pointer}
+.hamburguesa span{display:block;width:22px;height:2px;background:var(--tx);margin:4px 0;transition:transform .25s,opacity .25s}
+#chk-menu:checked + .hamburguesa span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#chk-menu:checked + .hamburguesa span:nth-child(2){opacity:0}
+#chk-menu:checked + .hamburguesa span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.tema{display:grid;place-items:center;border:1px solid var(--bor);color:var(--tx);border-radius:8px;width:42px;height:42px;font-size:1.2rem;cursor:pointer}
+
+/* ===== Inicio (hero) ===== */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;max-width:1100px;margin:0 auto;padding:3rem 5%}
+.hero-visual{display:grid;place-items:center;aspect-ratio:1;max-height:360px;font-size:6rem;background:linear-gradient(135deg,var(--acc),#c4f04c);border-radius:var(--r);animation:entra .8s ease both}
+.hero-visual span{animation:flota 3s ease-in-out infinite}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes flota{50%{transform:translateY(-14px)}}
+.acciones{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* ===== Botones ===== */
+.btn{display:inline-block;background:var(--pri);color:var(--pri-tx);padding:.8rem 1.5rem;border:2px solid var(--pri);border-radius:999px;font:700 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sec{background:transparent;color:var(--pri)}
+
+/* ===== Contenido con Flexbox / Grid ===== */
+.bloque{max-width:1100px;margin:0 auto;padding:1.5rem 5% 2.5rem}
+.estrecho{max-width:760px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.tarjeta{background:var(--sup);border:1px solid var(--bor);border-radius:var(--r);padding:1.25rem}
+.tarjeta p{margin:.2rem 0;color:var(--tx2)}
+.tarjeta .icono{font-size:2.2rem}
+.precio{font-weight:800;color:var(--tx)!important;font-size:1.25rem}
+.destacada{border-left:6px solid var(--acc)}
+.nota{background:var(--sup);border-left:6px solid var(--acc);padding:1rem 1.25rem;border-radius:var(--r);margin-top:1.5rem}
+.nota h2{font-size:1.2rem;margin:.5rem 0 .2rem}
+
+/* ===== Galería responsiva ===== */
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.galeria figure{margin:0;overflow:hidden;border-radius:var(--r);background:var(--sup);border:1px solid var(--bor)}
+.galeria .foto{display:grid;place-items:center;aspect-ratio:4/3;font-size:3.5rem;background:linear-gradient(135deg,#4c67f0,#ffb803);transition:transform .4s}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s}
+.galeria figure:hover .foto,.galeria figure:hover img{transform:scale(1.06)}
+.galeria figcaption{padding:.5rem .9rem;font-weight:700}
+
+/* ===== Contacto y formulario ===== */
+.dos{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:start}
+form{display:grid;gap:.4rem}
+form label{font-weight:700;margin-top:.6rem}
+input,select,textarea{font:inherit;padding:.75rem;border:2px solid var(--bor);border-radius:8px;background:var(--sup);color:var(--tx);width:100%}
+input[type="checkbox"]{width:auto}
+.check{display:flex;gap:.6rem;align-items:center;font-weight:400!important}
+input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#c0392b}
+input:user-valid,select:user-valid,textarea:user-valid{border-color:#2e8b57}
+form .btn{justify-self:start;margin-top:1rem}
+
+/* ===== Pie de página ===== */
+.pie{background:var(--sup);border-top:1px solid var(--bor);padding:1.5rem 5%;text-align:center;color:var(--tx2);font-size:1rem}
+.pie p{margin:.3rem 0}
+
+/* ===== Responsivo (Media Queries) ===== */
+@media (max-width:760px){
+  .hamburguesa{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:var(--sup);border-bottom:1px solid var(--bor);display:none}
+  #chk-menu:checked ~ nav{display:block}
+  .menu{flex-direction:column;padding:.5rem 5%}
+  .menu a{padding:.9rem}
+  .hero,.dos{grid-template-columns:1fr}
+  .hero-visual{order:-1;max-height:220px;font-size:4rem}
+  body{font-size:1.0625rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== CRUD de Reservaciones ===== */
+.oculto{display:none!important}
+.contenedor-crud{max-width:1100px}
+.contenedor-crud h1{font-size:clamp(1.6rem,4vw,2.4rem)}
+.tarjeta-crud{background:var(--sup);border:1px solid var(--bor);border-radius:var(--r);padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+.tarjeta-crud h2{font-size:1.3rem;margin:0 0 1rem}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.campo{display:flex;flex-direction:column;gap:.3rem}
+.campo label{margin-top:0}
+.acciones-form{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+.caja-busqueda{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.caja-busqueda input{flex:1 1 220px;width:auto}
+
+.btn-crud{font:700 1rem system-ui,sans-serif;padding:.6rem 1.2rem;border:2px solid transparent;border-radius:999px;cursor:pointer;transition:transform .2s}
+.btn-crud:hover{transform:translateY(-2px)}
+.btn-primario{background:var(--pri);color:var(--pri-tx);border-color:var(--pri)}
+.btn-secundario{background:transparent;color:var(--pri);border-color:var(--pri)}
+.btn-editar{background:var(--acc);color:#1b2a3a;padding:.35rem .8rem;font-size:.95rem}
+.btn-eliminar{background:#c0392b;color:#fff;padding:.35rem .8rem;font-size:.95rem}
+
+.mensaje{padding:.9rem 1.2rem;border-radius:var(--r);margin-bottom:1.25rem;font-weight:700;border-left:6px solid}
+.mensaje.exito{background:#e3f6ea;color:#14532d;border-color:#2e8b57}
+.mensaje.error{background:#fdeaea;color:#7f1d1d;border-color:#c0392b}
+
+.tabla-responsive{overflow-x:auto}
+.tabla-crud{width:100%;border-collapse:collapse;font-size:1rem}
+.tabla-crud th,.tabla-crud td{padding:.7rem .8rem;text-align:left;border-bottom:1px solid var(--bor);white-space:nowrap}
+.tabla-crud th{background:var(--pri);color:var(--pri-tx)}
+.tabla-crud tbody tr:hover{background:var(--bor)}
+.tabla-crud td:last-child{display:flex;gap:.4rem}

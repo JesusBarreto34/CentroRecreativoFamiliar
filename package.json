@@ -1,0 +1,16 @@
+{
+  "name": "ejemplonext",
+  "version": "1.0.0",
+  "description": "Centro Recreativo Familiar - CRUD de reservaciones con Node.js, Express y MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0"
+  }
+}
